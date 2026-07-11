@@ -1,27 +1,45 @@
 package com.example.pigge_server.repository;
 
-import com.friends.pigge.entity.Transaction;
+import com.example.pigge_server.domain.Transaction;
+import com.example.pigge_server.dto.MonthlyStat;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+public interface TransactionRepository
+        extends JpaRepository<Transaction, Long> {
 
+    // 유저 전체 거래
     List<Transaction> findByUserEmail(String userEmail);
 
-    List<Transaction> findByUserEmailOrderByDateDesc(String userEmail);
-
+    // ✅ 월별 거래 목록
     @Query("""
         SELECT t FROM Transaction t
-        WHERE t.userEmail = :userEmail
-        AND YEAR(t.date) = :year
-        AND MONTH(t.date) = :month
-        ORDER BY t.date DESC
+        WHERE t.userEmail = :email
+          AND YEAR(t.date) = :year
+          AND MONTH(t.date) = :month
     """)
     List<Transaction> findMonthly(
-            @Param("userEmail") String userEmail,
+            @Param("email") String email,
+            @Param("year") int year,
+            @Param("month") int month
+    );
+
+    // ✅ 월별 통계
+    @Query("""
+        SELECT new com.example.pigge_server.dto.MonthlyStat(
+            SUM(CASE WHEN t.type = 'INCOME' THEN t.amount ELSE 0 END),
+            SUM(CASE WHEN t.type = 'EXPENSE' THEN t.amount ELSE 0 END)
+        )
+        FROM Transaction t
+        WHERE t.userEmail = :email
+          AND YEAR(t.date) = :year
+          AND MONTH(t.date) = :month
+    """)
+    MonthlyStat findMonthlyStat(
+            @Param("email") String email,
             @Param("year") int year,
             @Param("month") int month
     );

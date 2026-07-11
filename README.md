@@ -1,0 +1,64 @@
+# Pigge Server
+
+Spring Boot backend for a personal finance app. It stores income and expense transactions, returns balance/history data, and includes AI summary/analysis endpoints.
+
+## Highlights
+
+- Transaction CRUD-style API for income and expense records
+- Balance and monthly transaction lookup by user email
+- AI summary and expense analysis support through local/Ollama-style clients
+- H2 database for local development
+- DTO-based API responses for mobile or web clients
+
+## Tech Stack
+
+| Area | Stack |
+| --- | --- |
+| Backend | Java 17, Spring Boot |
+| Data | Spring Data JPA, H2 |
+| API | Spring Web MVC |
+| AI Integration | RestTemplate, Retrofit, Jackson |
+| Build | Gradle |
+
+## Project Structure
+
+```text
+src/main/java/com/example/pigge_server/
+  ai/          AI client abstraction
+  client/      external AI client implementation
+  config/      Jackson and REST configuration
+  controller/  REST endpoints
+  domain/      JPA entities
+  dto/         request and response DTOs
+  repository/  Spring Data repositories
+  service/     transaction and AI summary services
+```
+
+## Getting Started
+
+```bash
+./gradlew bootRun
+```
+
+On Windows:
+
+```bash
+gradlew.bat bootRun
+```
+
+Run tests:
+
+```bash
+./gradlew test
+```
+
+## API Overview
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/api/transactions` | Save an income or expense transaction |
+| `GET` | `/api/transactions/balance/{userEmail}` | Get total balance |
+| `GET` | `/api/transactions/{userEmail}` | Get all transactions for a user |
+| `GET` | `/api/transactions/month` | Get monthly transactions |
+
+See `src/main/java/com/example/pigge_server/controller` for the full endpoint list.
