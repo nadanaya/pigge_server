@@ -1,6 +1,7 @@
 package com.example.pigge_server.controller;
 
 import com.example.pigge_server.domain.Transaction;
+import com.example.pigge_server.dto.AiSummaryResponse;
 import com.example.pigge_server.dto.TransactionRequest;
 import com.example.pigge_server.service.TransactionService;
 import lombok.RequiredArgsConstructor;
@@ -56,10 +57,6 @@ public class TransactionController {
     public ResponseEntity<AiSummaryResponse> saveWithAi(
             @RequestBody TransactionRequest request
     ) {
-        // 1️⃣ 저장
-        transactionService.save(request);
-
-        // 2️⃣ 월별 통계 + AI 요약 생성
         AiSummaryResponse response =
                 transactionService.saveAndGenerateSummary(request);
 

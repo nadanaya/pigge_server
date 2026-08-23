@@ -1,6 +1,5 @@
 package com.example.pigge_server.service;
 
-import com.example.pigge_server.client.OpenAiClient;
 import com.example.pigge_server.dto.AiSummaryResponse;
 import com.example.pigge_server.dto.MonthlyStat;
 import com.example.pigge_server.repository.TransactionRepository;

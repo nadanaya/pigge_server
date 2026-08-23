@@ -1,6 +1,9 @@
 package com.example.pigge_server.service;
 
 import com.example.pigge_server.domain.Transaction;
+import com.example.pigge_server.ai.AiClient;
+import com.example.pigge_server.dto.AiSummaryResponse;
+import com.example.pigge_server.dto.MonthlyStat;
 import com.example.pigge_server.dto.TransactionRequest;
 import com.example.pigge_server.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
@@ -32,25 +35,41 @@ public class TransactionService {
         return repository.save(transaction);
     }
 
+    public List<Transaction> getAllByUserEmail(String userEmail) {
+        return repository.findByUserEmail(userEmail);
+    }
+
+    public List<Transaction> getMonthlyTransactions(String userEmail, int year, int month) {
+        return repository.findMonthly(userEmail, year, month);
+    }
+
+    public long getTotalBalance(String userEmail) {
+        return repository.findByUserEmail(userEmail).stream()
+                .mapToLong(transaction -> {
+                    if ("EXPENSE".equals(transaction.getType())) {
+                        return -transaction.getAmount();
+                    }
+                    return transaction.getAmount();
+                })
+                .sum();
+    }
+
     public AiSummaryResponse saveAndGenerateSummary(
             TransactionRequest request
     ) {
-        // 1️⃣ 먼저 저장
         save(request);
 
         int year = request.getDate().getYear();
         int month = request.getDate().getMonthValue();
         String email = request.getUserEmail();
 
-        // 2️⃣ 월별 통계 조회
         MonthlyStat stat =
                 repository.findMonthlyStat(email, year, month);
 
-        long income = stat.getIncome();
-        long expense = stat.getExpense();
+        long income = stat.getIncome() != null ? stat.getIncome() : 0;
+        long expense = stat.getExpense() != null ? stat.getExpense() : 0;
         long balance = income - expense;
 
-        // 3️⃣ AI 호출
         String prompt =
                 year + "년 " + month + "월 소비 분석:\n" +
                         "수입: " + income + "\n" +
@@ -60,12 +79,11 @@ public class TransactionService {
 
         String aiComment = aiClient.ask(prompt);
 
-        // 4️⃣ 응답 반환
         return new AiSummaryResponse(
                 year + "-" + month,
-                income,
-                expense,
-                balance,
+                Math.toIntExact(income),
+                Math.toIntExact(expense),
+                Math.toIntExact(balance),
                 aiComment
         );
     }

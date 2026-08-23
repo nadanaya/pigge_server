@@ -9,6 +9,7 @@ Spring Boot backend for a personal finance app. It stores income and expense tra
 - AI summary and expense analysis support through local/Ollama-style clients
 - H2 database for local development
 - DTO-based API responses for mobile or web clients
+- Service tests for transaction save, user balance, monthly lookup, and AI summary flow
 
 ## Tech Stack
 
@@ -62,3 +63,12 @@ Run tests:
 | `GET` | `/api/transactions/month` | Get monthly transactions |
 
 See `src/main/java/com/example/pigge_server/controller` for the full endpoint list.
+
+## Testing Evidence
+
+`src/test/java/com/example/pigge_server/service/TransactionServiceTest.java` verifies the core backend behavior:
+
+- transaction save and user-specific lookup
+- income/expense balance calculation
+- selected-month transaction filtering
+- monthly AI summary response with a mocked AI client
