@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- 배경색: 약간 옅은 회색 -->
+    <solid android:color="#F0F0F0" />
+
+    <!-- 모서리를 둥글게 (숫자가 클수록 더 둥글어짐) -->
+    <corners android:radius="12dp" />
+
+</shape>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. tools 네임스페이스와 context를 추가하여 파일의 용도를 명시합니다. -->
+<full-backup-content xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".MyApplication">
+
+    <include domain="sharedpref" path="."/>
+
+    <exclude domain="sharedpref" path="device.xml"/>
+</full-backup-content>

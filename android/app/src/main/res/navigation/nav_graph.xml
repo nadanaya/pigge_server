@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?><navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- ... (homeFragment, analysisFragment 등 다른 fragment 정의는 그대로 유지) ... -->
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.friends.pigge.ui.home.HomeFragment"
+        android:label="홈"
+        tools:layout="@layout/fragment_home">
+
+
+        <action
+            android:id="@+id/action_homeFragment_to_auth_graph"
+            app:destination="@id/auth_nav_graph" />
+        <action
+            android:id="@+id/action_homeFragment_to_addMoneyFragment"
+            app:destination="@id/addMoneyFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_withdrawFragment"
+            app:destination="@id/withdrawFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_editMemoFragment"
+            app:destination="@id/editMemoFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/analysisFragment"
+        android:name="com.friends.pigge.ui.analysis.AnalysisFragment"
+        android:label="AI 분석"
+        tools:layout="@layout/fragment_analysis" />
+
+    <fragment
+        android:id="@+id/menuFragment"
+        android:name="com.friends.pigge.ui.menu.MenuFragment"
+        android:label="메뉴"
+        tools:layout="@layout/fragment_menu" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.friends.pigge.ui.profile.ProfileFragment"
+        android:label="프로필"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_auth_graph"
+            app:destination="@id/auth_nav_graph"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- <dialog> 태그를 <fragment>로 변경합니다. -->
+    <fragment
+        android:id="@+id/editMemoFragment"
+        android:name="com.friends.pigge.ui.home.EditMemoFragment"
+        android:label="메모 수정"
+        tools:layout="@layout/fragment_edit_memo">
+
+    <argument
+            android:name="transactionId"
+            app:argType="integer" />
+        <argument
+            android:name="memo"
+            app:argType="string"
+            app:nullable="true" /> <!-- 기존 메모가 없을 수도 있으니 nullable=true 추가 권장 -->
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/addMoneyFragment"
+        android:name="com.friends.pigge.ui.add.AddMoneyFragment"
+        android:label="입금하기"
+        tools:layout="@layout/fragment_add_money" />
+
+    <fragment
+        android:id="@+id/withdrawFragment"
+        android:name="com.friends.pigge.ui.withdraw.WithdrawFragment"
+        android:label="출금하기"
+        tools:layout="@layout/fragment_withdraw" />
+
+    <!-- ===================================================================== -->
+    <!-- || 로그인/회원가입 관련 화면 (별도 그래프) || -->
+    <!-- ===================================================================== -->
+
+    <navigation
+        android:id="@+id/auth_nav_graph"
+        app:startDestination="@id/loginFragment">
+
+        <!-- 1. 로그인 화면 정의 -->
+        <fragment
+            android:id="@+id/loginFragment"
+            android:name="com.friends.pigge.ui.login.LoginFragment"
+            android:label="로그인"
+            tools:layout="@layout/fragment_login">
+
+            <!-- 1. 회원가입 화면으로 가는 유일한 action -->
+            <action
+                android:id="@+id/action_loginFragment_to_signUpFragment"
+                app:destination="@id/signUpFragment" />
+
+            <!-- 2. 비밀번호 찾기 화면으로 가는 유일한 action -->
+            <action
+                android:id="@+id/action_loginFragment_to_forgotPasswordFragment"
+                app:destination="@id/forgotPasswordFragment" />
+
+            <!-- 로그인 성공 시 홈으로 가는 action -->
+            <action
+                android:id="@+id/action_loginFragment_to_homeFragment"
+                app:destination="@id/homeFragment"
+                app:popUpTo="@id/nav_graph"
+                app:popUpToInclusive="true" />
+        </fragment>
+
+        <!-- 2. 회원가입 화면 정의 -->
+        <fragment
+            android:id="@+id/signUpFragment"
+            android:name="com.friends.pigge.ui.signup.SignUpFragment"
+            android:label="회원가입"
+            tools:layout="@layout/fragment_sign_up">
+
+            <!-- 3. action ID를 signUpFragment에서 출발하도록 수정 -->
+            <action
+                android:id="@+id/action_signUpFragment_to_homeFragment"
+                app:destination="@id/homeFragment"
+                app:popUpTo="@id/nav_graph"
+                app:popUpToInclusive="true" />
+
+            <!-- 4. 회원가입 화면에서 로그인 화면으로 돌아가는 action -->
+            <action
+                android:id="@+id/action_signUpFragment_to_loginFragment"
+                app:destination="@id/loginFragment" />
+        </fragment>
+
+        <!-- 3. 비밀번호 찾기 화면 정의 -->
+        <fragment
+            android:id="@+id/forgotPasswordFragment"
+            android:name="com.friends.pigge.ui.login.ForgotPasswordFragment"
+            android:label="비밀번호 찾기"
+            tools:layout="@layout/fragment_forgot_password" />
+    </navigation>
+
+</navigation>
+

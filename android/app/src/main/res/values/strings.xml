@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PiggyFriends</string>
+
+    <!-- 여기에 새로운 문자열 리소스를 추가합니다. -->
+    <string name="title_add_money">저금하기</string>
+    <string name="hint_amount">금액 입력</string>
+    <string name="hint_category_income">카테고리 (예: 월급, 용돈)</string>
+    <string name="hint_memo_optional">메모를 입력하세요 (선택 사항)</string>
+    <string name="button_confirm">확인</string>
+
+
+
+<!-- ... (기존에 있던 다른 문자열들) ... -->
+
+<!-- 여기에 '출금하기' 화면 관련 문자열 리소스를 추가합니다. -->
+    <string name="title_withdraw">인출하기</string>
+
+    <string name="hint_category_expense">카테고리 (예: 식비, 교통비)</string>
+
+</resources>

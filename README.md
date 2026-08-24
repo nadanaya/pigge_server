@@ -2,6 +2,9 @@
 
 Spring Boot backend for a personal finance app. It stores income and expense transactions, returns balance/history data, and includes AI summary/analysis endpoints.
 
+This repository also includes the native Android client under [`android/`](android/) — the
+two are developed together since the client's Retrofit calls map directly to this API.
+
 ## Highlights
 
 - Transaction CRUD-style API for income and expense records
@@ -24,7 +27,7 @@ Spring Boot backend for a personal finance app. It stores income and expense tra
 ## Project Structure
 
 ```text
-src/main/java/com/example/pigge_server/
+src/main/java/com/example/pigge_server/    # backend (this file's scope below)
   ai/          AI client abstraction
   client/      external AI client implementation
   config/      Jackson and REST configuration
@@ -33,6 +36,12 @@ src/main/java/com/example/pigge_server/
   dto/         request and response DTOs
   repository/  Spring Data repositories
   service/     transaction and AI summary services
+android/                                    # native Android client, see android/README.md
+  app/src/main/java/com/friends/pigge/
+    ui/        login, home, add/withdraw, analysis, profile fragments
+    network/   Retrofit API calls into this backend
+    data/      Room local storage (users, transactions, chat)
+    ai/        on-device spending classification and comment generation
 ```
 
 ## Getting Started
