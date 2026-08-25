@@ -10,6 +10,8 @@ two are developed together since the client's Retrofit calls map directly to thi
 - Transaction CRUD-style API for income and expense records
 - Balance and monthly transaction lookup by user email
 - AI summary and expense analysis support through local/Ollama-style clients
+- Community posts and comments with dedicated REST endpoints
+- User review submission and retrieval
 - H2 database for local development
 - DTO-based API responses for mobile or web clients
 - Service tests for transaction save, user balance, monthly lookup, and AI summary flow
@@ -70,6 +72,10 @@ Run tests:
 | `GET` | `/api/transactions/balance/{userEmail}` | Get total balance |
 | `GET` | `/api/transactions/{userEmail}` | Get all transactions for a user |
 | `GET` | `/api/transactions/month` | Get monthly transactions |
+| `POST` | `/api/community/posts` | Create a community post |
+| `GET` | `/api/community/posts` | List community posts |
+| `POST` | `/api/community/posts/{postId}/comments` | Add a comment to a post |
+| `GET` | `/api/community/posts/{postId}/comments` | List comments for a post |
 
 See `src/main/java/com/example/pigge_server/controller` for the full endpoint list.
 

@@ -2,7 +2,7 @@ package com.example.pigge_server.dto;
 
 public class AiSummaryResponse {
 
-    private String month;     // 2025-06
+    private String month;
     private int income;
     private int expense;
     private int balance;
@@ -44,4 +44,3 @@ public class AiSummaryResponse {
         return aiComment;
     }
 }
-

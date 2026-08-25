@@ -2,7 +2,9 @@ package com.example.pigge_server.controller;
 
 import com.example.pigge_server.domain.Transaction;
 import com.example.pigge_server.dto.AiSummaryResponse;
+import com.example.pigge_server.dto.BalanceResponse;
 import com.example.pigge_server.dto.TransactionRequest;
+import com.example.pigge_server.service.AiSummaryService;
 import com.example.pigge_server.service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ import java.util.List;
 public class TransactionController {
 
     private final TransactionService transactionService;
+    private final AiSummaryService aiSummaryService;
 
     /**
      * 거래 저장
@@ -53,10 +56,12 @@ public class TransactionController {
                 transactionService.getMonthlyTransactions(userEmail, year, month)
         );
     }
+
     @PostMapping("/with-ai")
     public ResponseEntity<AiSummaryResponse> saveWithAi(
             @RequestBody TransactionRequest request
     ) {
+        // saveAndGenerateSummary saves the transaction internally, so we don't save it twice here.
         AiSummaryResponse response =
                 transactionService.saveAndGenerateSummary(request);
 
@@ -64,14 +69,37 @@ public class TransactionController {
     }
 
     /**
+     * 거래 삭제
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        transactionService.deleteById(id);
+        return ResponseEntity.ok().build();
+    }
+
+    /**
      * 총 잔액 조회
      */
     @GetMapping("/balance/{userEmail}")
-    public ResponseEntity<Long> getBalance(
+    public ResponseEntity<BalanceResponse> getBalance(
             @PathVariable String userEmail
     ) {
         return ResponseEntity.ok(
-                transactionService.getTotalBalance(userEmail)
+                new BalanceResponse(transactionService.getTotalBalance(userEmail))
+        );
+    }
+
+    /**
+     * 월별 요약 (빠른 응답용 - AI 호출 없이 통계 + 짧은 코멘트만 반환)
+     */
+    @GetMapping("/month/summary")
+    public ResponseEntity<AiSummaryResponse> getMonthlySummary(
+            @RequestParam String userEmail,
+            @RequestParam int year,
+            @RequestParam int month
+    ) {
+        return ResponseEntity.ok(
+                aiSummaryService.getMonthlySummary(userEmail, year, month)
         );
     }
 }

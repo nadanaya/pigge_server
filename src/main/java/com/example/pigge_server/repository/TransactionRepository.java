@@ -43,4 +43,12 @@ public interface TransactionRepository
             @Param("year") int year,
             @Param("month") int month
     );
+
+    // ✅ 총 잔액 (수입 - 지출)
+    @Query("""
+        SELECT COALESCE(SUM(CASE WHEN t.type = 'INCOME' THEN t.amount ELSE -t.amount END), 0)
+        FROM Transaction t
+        WHERE t.userEmail = :email
+    """)
+    Long findTotalBalance(@Param("email") String email);
 }

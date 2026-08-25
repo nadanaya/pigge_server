@@ -1,7 +1,7 @@
 package com.example.pigge_server.service;
 
-import com.example.pigge_server.domain.Transaction;
 import com.example.pigge_server.ai.AiClient;
+import com.example.pigge_server.domain.Transaction;
 import com.example.pigge_server.dto.AiSummaryResponse;
 import com.example.pigge_server.dto.MonthlyStat;
 import com.example.pigge_server.dto.TransactionRequest;
@@ -16,10 +16,7 @@ public class TransactionService {
     private final TransactionRepository repository;
     private final AiClient aiClient;
 
-    public TransactionService(
-            TransactionRepository repository,
-            AiClient aiClient
-    ) {
+    public TransactionService(TransactionRepository repository, AiClient aiClient) {
         this.repository = repository;
         this.aiClient = aiClient;
     }
@@ -44,30 +41,23 @@ public class TransactionService {
     }
 
     public long getTotalBalance(String userEmail) {
-        return repository.findByUserEmail(userEmail).stream()
-                .mapToLong(transaction -> {
-                    if ("EXPENSE".equals(transaction.getType())) {
-                        return -transaction.getAmount();
-                    }
-                    return transaction.getAmount();
-                })
-                .sum();
+        return repository.findTotalBalance(userEmail);
     }
 
-    public AiSummaryResponse saveAndGenerateSummary(
-            TransactionRequest request
-    ) {
+    public void deleteById(Long id) {
+        repository.deleteById(id);
+    }
+
+    public AiSummaryResponse saveAndGenerateSummary(TransactionRequest request) {
         save(request);
 
         int year = request.getDate().getYear();
         int month = request.getDate().getMonthValue();
         String email = request.getUserEmail();
 
-        MonthlyStat stat =
-                repository.findMonthlyStat(email, year, month);
-
-        long income = stat.getIncome() != null ? stat.getIncome() : 0;
-        long expense = stat.getExpense() != null ? stat.getExpense() : 0;
+        MonthlyStat stat = repository.findMonthlyStat(email, year, month);
+        long income = stat.getIncome() != null ? stat.getIncome() : 0L;
+        long expense = stat.getExpense() != null ? stat.getExpense() : 0L;
         long balance = income - expense;
 
         String prompt =

@@ -3,11 +3,9 @@ package com.example.pigge_server.service;
 import com.example.pigge_server.dto.AiSummaryResponse;
 import com.example.pigge_server.dto.MonthlyStat;
 import com.example.pigge_server.repository.TransactionRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-
 public class AiSummaryService {
 
     private final TransactionRepository transactionRepository;
@@ -22,28 +20,22 @@ public class AiSummaryService {
         MonthlyStat stat =
                 transactionRepository.findMonthlyStat(email, year, month);
 
-        int income = stat.getIncome() != null
-                ? stat.getIncome().intValue()
-                : 0;
+        long income = stat.getIncome() != null ? stat.getIncome() : 0L;
+        long expense = stat.getExpense() != null ? stat.getExpense() : 0L;
+        long balance = income - expense;
 
-        int expense = stat.getExpense() != null
-                ? stat.getExpense().intValue()
-                : 0;
-
-        int balance = income - expense;
-
-        String aiComment = generateAiComment(income, expense, balance);
+        String comment = generateAiComment(income, expense, balance);
 
         return new AiSummaryResponse(
                 year + "-" + month,
-                income,
-                expense,
-                balance,
-                aiComment
+                Math.toIntExact(income),
+                Math.toIntExact(expense),
+                Math.toIntExact(balance),
+                comment
         );
     }
 
-    private String generateAiComment(int income, int expense, int balance) {
+    private String generateAiComment(long income, long expense, long balance) {
         return "이번 달에는 수입 " + income +
                 "원, 지출 " + expense +
                 "원으로 잔액은 " + balance + "원입니다.";
