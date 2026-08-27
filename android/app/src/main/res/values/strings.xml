@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PiggyFriends</string>
+    <string name="app_name">Pigge</string>
 
     <!-- 여기에 새로운 문자열 리소스를 추가합니다. -->
     <string name="title_add_money">저금하기</string>

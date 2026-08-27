@@ -19,7 +19,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.friends.pigge"
+        applicationId = "com.friends.pigge.dev"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
