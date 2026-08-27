@@ -7,13 +7,6 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query // Retrofit의 Query를 import 해야 합니다.
-import com.friends.pigge.network.MonthlySummaryResponse // import 추가
-
-// network/MonthlySummaryResponse.kt
-data class MonthlySummaryResponse(
-    // ... 기존 필드들 (year, month, income, expense, total)
-    val comment: String? // AI 코멘트 필드 추가
-)
 
 data class BalanceResponse(
     val balance: Long
