@@ -5,8 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.friends.pigge.R
 import com.friends.pigge.databinding.FragmentMenuBinding
-// 'R' import는 이제 필요 없을 수 있으나, 다른 리소스를 사용한다면 유지합니다.
 
 class MenuFragment : Fragment() {
 
@@ -24,14 +25,24 @@ class MenuFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // '뒤로가기' 버튼 기능은 필요하다면 유지할 수 있습니다.
-        // 하지만 일반적으로 하단 탭 메뉴의 화면은 뒤로가기 버튼이 없습니다.
-        // 이 버튼이 홈 화면으로 돌아가는 역할을 한다면, 아래 코드로 대체할 수 있습니다.
-        // binding.btnBack.setOnClickListener {
-        //     findNavController().navigate(R.id.homeFragment)
-        // }
-
-
+        binding.btnChallenge.setOnClickListener {
+            findNavController().navigate(R.id.action_menuFragment_to_challengeFragment)
+        }
+        binding.btnGoalAccount.setOnClickListener {
+            findNavController().navigate(R.id.action_menuFragment_to_goalFragment)
+        }
+        binding.btnReport.setOnClickListener {
+            findNavController().navigate(R.id.action_menuFragment_to_reportFragment)
+        }
+        binding.btnStore.setOnClickListener {
+            findNavController().navigate(R.id.action_menuFragment_to_storeFragment)
+        }
+        binding.btnReview.setOnClickListener {
+            findNavController().navigate(R.id.action_menuFragment_to_reviewFragment)
+        }
+        binding.btnCommunity.setOnClickListener {
+            findNavController().navigate(R.id.action_menuFragment_to_communityFragment)
+        }
     }
 
     override fun onDestroyView() {

@@ -1,12 +1,13 @@
 package com.friends.pigge.ui.home
 
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.friends.pigge.R
 import com.friends.pigge.data.TransactionLog
 import com.friends.pigge.databinding.ItemTransactionBinding
 import java.text.SimpleDateFormat
@@ -31,12 +32,17 @@ class TransactionAdapter(private val clickListener: OnTransactionClickListener) 
             // binding.tvType.text = log.type
 
             // 입금/출금에 따라 텍스트와 색상을 다르게 표시하는 로직으로 수정
+            val context = binding.root.context
             if (log.type == "입금") {
                 binding.tvAmount.text = "+${log.amount} 원"
-                binding.tvAmount.setTextColor(Color.GREEN)
+                binding.tvAmount.setTextColor(ContextCompat.getColor(context, R.color.pigge_mint_dark))
+                binding.tvEmoji.text = "💰"
+                binding.tvEmoji.setBackgroundResource(R.drawable.bg_circle_mint)
             } else { // 출금
                 binding.tvAmount.text = "-${log.amount} 원"
-                binding.tvAmount.setTextColor(Color.RED)
+                binding.tvAmount.setTextColor(ContextCompat.getColor(context, R.color.pigge_coral_dark))
+                binding.tvEmoji.text = "🛍️"
+                binding.tvEmoji.setBackgroundResource(R.drawable.bg_circle_coral)
             }
 
             // 메모를 표시하는 로직 추가

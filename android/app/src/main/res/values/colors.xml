@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#BB86FC</color>
-    <color name="purple_500">#6200EE</color>
-    <color name="teal_200">#03DAC5</color>
-    <color name="white">#FFFFFF</color>
-    <color name="green">#4CAF50</color>
-    <color name="red">#F44336</color>
-    <color name="blue">#0000FF</color>
+    <!-- Pigge brand palette: cute & colorful pastel pig theme -->
+    <color name="pigge_pink">#FF7AA2</color>
+    <color name="pigge_pink_dark">#F2497A</color>
+    <color name="pigge_pink_light">#FFE1EB</color>
+    <color name="pigge_purple">#8C7CF0</color>
+    <color name="pigge_purple_dark">#6C5BD6</color>
+    <color name="pigge_purple_light">#EAE4FF</color>
+    <color name="pigge_mint">#2FBF98</color>
+    <color name="pigge_mint_dark">#22A183</color>
+    <color name="pigge_mint_light">#D6F5EC</color>
+    <color name="pigge_coral">#FF6B6B</color>
+    <color name="pigge_coral_dark">#E5484D</color>
+    <color name="pigge_coral_light">#FFE2E2</color>
+    <color name="pigge_cream">#FFF7F1</color>
+    <color name="pigge_card">#FFFFFF</color>
+    <color name="pigge_text">#4A3B3F</color>
+    <color name="pigge_text_soft">#9C8B90</color>
+    <color name="pigge_stroke">#FFE8D6</color>
+    <color name="pigge_nav_unselected">#D8C9CE</color>
 
+    <color name="white">#FFFFFF</color>
+    <color name="green">@color/pigge_mint</color>
+    <color name="red">@color/pigge_coral</color>
+    <color name="blue">@color/pigge_purple</color>
+
+    <!-- kept for library defaults that still resolve against these names -->
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">@color/pigge_pink</color>
+    <color name="teal_200">#03DAC5</color>
 </resources>

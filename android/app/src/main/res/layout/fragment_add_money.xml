@@ -4,28 +4,54 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/pigge_cream"
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="24dp"
     tools:context=".ui.add.AddMoneyFragment">
 
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_card_white"
+        android:contentDescription="뒤로 가기"
+        android:padding="8dp"
+        android:src="@drawable/ic_chevron_left"
+        app:tint="@color/pigge_mint_dark"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvEmoji"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="💰"
+        android:textSize="44sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginTop="8dp"
         android:text="@string/title_add_money"
-        android:textSize="20sp"
+        android:textColor="@color/pigge_mint_dark"
+        android:textSize="22sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvEmoji" />
 
     <EditText
         android:id="@+id/editAmount"
         android:layout_width="0dp"
         android:autofillHints="no"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:hint="@string/hint_amount"
         android:inputType="number"
         app:layout_constraintEnd_toEndOf="parent"
@@ -37,7 +63,7 @@
         android:layout_width="0dp"
         android:autofillHints="no"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:hint="@string/hint_category_income"
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
@@ -49,7 +75,7 @@
         android:layout_width="0dp"
         android:autofillHints="no"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:hint="@string/hint_memo_optional"
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
@@ -58,9 +84,10 @@
 
     <Button
         android:id="@+id/btnConfirm"
+        style="@style/Pigge.Button.Mint"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="28dp"
         android:text="@string/button_confirm"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -100,38 +100,32 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * 저장과 동시에 AI 분석 결과를 받아오는 새로운 함수
+     * 거래를 저장한다.
+     *
+     * 이전에는 AI 요약까지 함께 받아오는 /with-ai 엔드포인트를 호출했는데,
+     * 이 엔드포인트는 서버가 로컬 Ollama 모델에게 실제로 질의하느라 응답에 15~30초가 걸린다.
+     * 입금/출금처럼 빠르게 끝나야 하는 동작에는 맞지 않고, 응답을 오래 기다리는 동안
+     * 사용자가 "안 눌렸나?" 하고 다시 탭하면 같은 거래가 중복 저장되는 원인이 되기도 했다.
+     * 그래서 여기서는 AI 호출이 없는 빠른 저장 엔드포인트를 사용한다.
      */
     fun saveTransactionToServer(type: String, amount: Int, title: String, date: String) {
         val userEmail = _userEmail.value ?: return
         val requestBody = TransactionRequest(userEmail, type, amount, title, date)
 
-        // 3. 새로운 API(saveTransactionWithAi)를 호출합니다.
-        RetrofitClient.api.saveTransactionWithAi(requestBody).enqueue(object : Callback<MonthlySummaryResponse> {
-            override fun onResponse(call: Call<MonthlySummaryResponse>, response: Response<MonthlySummaryResponse>) {
+        RetrofitClient.api.saveTransaction(requestBody).enqueue(object : Callback<Void> {
+            override fun onResponse(call: Call<Void>, response: Response<Void>) {
                 if (response.isSuccessful) {
-                    val summaryWithAi = response.body()
                     _toastMessage.postValue("저장 완료")
-                    if (summaryWithAi != null) {
-                    // 4. 서버가 보내준 최신 데이터로 LiveData를 한 번에 업데이트!
-                    _monthlySummary.postValue(summaryWithAi)
-
-                    _aiComment.postValue(summaryWithAi?.comment ?: "AI 코멘트를 생성하지 못했습니다.")
-
-                    } else {
-                        // (옵션) 응답 본문이 비어있을 경우의 처리
-                        _toastMessage.postValue("저장에 성공했지만, 요약 정보를 받지 못했습니다.")
-                    }
-
-                    // 리스트와 총 잔액은 별도로 다시 불러옵니다.
+                    // 리스트, 총 잔액, 이번 달 요약을 다시 불러온다.
                     loadMonthlyTransactions()
                     loadTotalBalance()
+                    loadMonthlySummary()
                 } else {
                     _toastMessage.postValue("저장 실패: ${response.code()}")
                 }
             }
-            override fun onFailure(call: Call<MonthlySummaryResponse>, t: Throwable) {
-                Log.e("HomeViewModel", "저장+AI 통신 실패", t)
+            override fun onFailure(call: Call<Void>, t: Throwable) {
+                Log.e("HomeViewModel", "거래 저장 통신 실패", t)
                 _toastMessage.postValue("네트워크 오류")
             }
         })

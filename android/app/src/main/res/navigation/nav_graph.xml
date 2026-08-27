@@ -30,15 +30,86 @@
 
     <fragment
         android:id="@+id/analysisFragment"
-        android:name="com.friends.pigge.ui.analysis.AnalysisFragment"
+        android:name="com.friends.pigge.ui.chat.ChatFragment"
         android:label="AI 분석"
-        tools:layout="@layout/fragment_analysis" />
+        tools:layout="@layout/fragment_chat" />
 
     <fragment
         android:id="@+id/menuFragment"
         android:name="com.friends.pigge.ui.menu.MenuFragment"
         android:label="메뉴"
-        tools:layout="@layout/fragment_menu" />
+        tools:layout="@layout/fragment_menu">
+
+        <action
+            android:id="@+id/action_menuFragment_to_challengeFragment"
+            app:destination="@id/challengeFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_goalFragment"
+            app:destination="@id/goalFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_reportFragment"
+            app:destination="@id/reportFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_storeFragment"
+            app:destination="@id/storeFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_reviewFragment"
+            app:destination="@id/reviewFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_communityFragment"
+            app:destination="@id/communityFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/reviewFragment"
+        android:name="com.friends.pigge.ui.menu.review.ReviewFragment"
+        android:label="앱 후기"
+        tools:layout="@layout/fragment_review" />
+
+    <fragment
+        android:id="@+id/communityFragment"
+        android:name="com.friends.pigge.ui.menu.community.CommunityFragment"
+        android:label="커뮤니티"
+        tools:layout="@layout/fragment_community">
+        <action
+            android:id="@+id/action_communityFragment_to_communityPostDetailFragment"
+            app:destination="@id/communityPostDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/communityPostDetailFragment"
+        android:name="com.friends.pigge.ui.menu.community.CommunityPostDetailFragment"
+        android:label="게시글"
+        tools:layout="@layout/fragment_community_detail">
+        <argument android:name="postId" app:argType="integer" />
+        <argument android:name="postAuthor" app:argType="string" />
+        <argument android:name="postContent" app:argType="string" />
+        <argument android:name="postDate" app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/challengeFragment"
+        android:name="com.friends.pigge.ui.menu.challenge.ChallengeFragment"
+        android:label="챌린지"
+        tools:layout="@layout/fragment_challenge" />
+
+    <fragment
+        android:id="@+id/goalFragment"
+        android:name="com.friends.pigge.ui.menu.goal.GoalFragment"
+        android:label="목표 통장"
+        tools:layout="@layout/fragment_goal" />
+
+    <fragment
+        android:id="@+id/reportFragment"
+        android:name="com.friends.pigge.ui.menu.report.ReportFragment"
+        android:label="소비 리포트"
+        tools:layout="@layout/fragment_report" />
+
+    <fragment
+        android:id="@+id/storeFragment"
+        android:name="com.friends.pigge.ui.menu.store.StoreFragment"
+        android:label="상점"
+        tools:layout="@layout/fragment_store" />
 
     <fragment
         android:id="@+id/profileFragment"

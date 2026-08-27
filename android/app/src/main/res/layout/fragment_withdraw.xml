@@ -4,20 +4,47 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/pigge_cream"
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="24dp"
     tools:context=".ui.withdraw.WithdrawFragment">
 
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_card_white"
+        android:contentDescription="뒤로 가기"
+        android:padding="8dp"
+        android:src="@drawable/ic_chevron_left"
+        app:tint="@color/pigge_coral_dark"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvEmoji"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="🛍️"
+        android:textSize="44sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="인출하기"
-        android:textSize="20sp"
+        android:textColor="@color/pigge_coral_dark"
+        android:textSize="22sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvEmoji" />
 
 
     <EditText
@@ -25,7 +52,7 @@
         android:layout_width="0dp"
 
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:hint="금액 입력"
         android:inputType="number"
         android:autofillHints="no"
@@ -39,7 +66,7 @@
         android:id="@+id/etCategory"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:hint="카테고리 (예: 식비, 교통비)"
         android:inputType="text"
         android:autofillHints="no"
@@ -52,7 +79,7 @@
         android:id="@+id/etMemo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:hint="메모를 입력하세요 (선택 사항)"
         android:inputType="text"
         android:autofillHints="no"
@@ -63,9 +90,10 @@
 
     <Button
         android:id="@+id/btnConfirm"
+        style="@style/Pigge.Button.Coral"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="28dp"
         android:text="확인"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

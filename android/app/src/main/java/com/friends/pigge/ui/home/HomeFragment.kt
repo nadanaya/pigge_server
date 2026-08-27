@@ -50,6 +50,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         if (homeViewModel.isUserSet()) { // ViewModel에 이런 함수를 추가하면 더 좋습니다. (옵션)
             homeViewModel.loadMonthlyTransactions() // 월별 내역 리스트 로딩
             homeViewModel.loadTotalBalance() // 전체 잔액 로딩
+            homeViewModel.loadMonthlySummary() // 이번 달 수입/지출 요약 로딩
         }
     }
 
@@ -57,7 +58,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         transactionAdapter = ServerTransactionAdapter { clickedTransaction ->
             val action = HomeFragmentDirections.actionHomeFragmentToEditMemoFragment(
                 transactionId = clickedTransaction.id,
-                memo = clickedTransaction.memo
+                memo = clickedTransaction.title
             )
             findNavController().navigate(action)
         }

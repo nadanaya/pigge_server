@@ -4,8 +4,48 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/pigge_cream"
     android:padding="24dp"
     tools:context=".ui.profile.ProfileFragment">
+
+    <TextView
+        android:id="@+id/tvEmoji"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_circle_mint"
+        android:gravity="center"
+        android:text="🐷"
+        android:textSize="40sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 장착한 뱃지가 있으면 아바타 오른쪽 아래에 작게 표시된다 -->
+    <TextView
+        android:id="@+id/tvBadge"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_card_white"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/tvEmoji"
+        app:layout_constraintEnd_toEndOf="@id/tvEmoji"
+        tools:text="🏅"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/tvEquipHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="상점에서 산 스킨·뱃지는 여기 아바타에 표시돼요"
+        android:textColor="@color/pigge_text_soft"
+        android:textSize="11sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvEmoji" />
 
     <!-- 닉네임 입력 필드 -->
     <TextView
@@ -14,15 +54,17 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="닉네임"
-        android:textSize="16sp"
+        android:textColor="@color/pigge_text_soft"
+        android:textSize="14sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvEquipHint" />
 
     <EditText
         android:id="@+id/etNickname"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:hint="사용할 닉네임을 입력하세요"
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
@@ -34,9 +76,11 @@
         android:id="@+id/labelName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="18dp"
         android:text="이름"
-        android:textSize="16sp"
+        android:textColor="@color/pigge_text_soft"
+        android:textSize="14sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etNickname" />
 
@@ -44,7 +88,7 @@
         android:id="@+id/etName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:hint="이름을 입력하세요"
         android:inputType="textPersonName"
         app:layout_constraintEnd_toEndOf="parent"
@@ -56,9 +100,11 @@
         android:id="@+id/labelBirth"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="18dp"
         android:text="생년월일"
-        android:textSize="16sp"
+        android:textColor="@color/pigge_text_soft"
+        android:textSize="14sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etName" />
 
@@ -66,7 +112,7 @@
         android:id="@+id/etBirth"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:hint="생년월일 8자리 (예: 20000101)"
         android:inputType="date"
         app:layout_constraintEnd_toEndOf="parent"
@@ -78,7 +124,7 @@
         android:id="@+id/btnSave"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="10dp"
         android:text="프로필 저장"
         app:layout_constraintBottom_toTopOf="@id/btnLogout"
         app:layout_constraintEnd_toEndOf="parent"
@@ -87,6 +133,7 @@
     <!-- 로그아웃 버튼 -->
     <Button
         android:id="@+id/btnLogout"
+        style="@style/Pigge.Button.Text"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="로그아웃"
@@ -95,5 +142,3 @@
         app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-
