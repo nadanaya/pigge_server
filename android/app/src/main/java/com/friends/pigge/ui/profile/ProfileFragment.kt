@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.friends.pigge.R
 import com.friends.pigge.databinding.FragmentProfileBinding
@@ -15,6 +16,7 @@ class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
+    private val profileViewModel: ProfileViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,6 +39,21 @@ class ProfileFragment : Fragment() {
             // 로그인 화면으로 다시 보냅니다.
             findNavController().navigate(R.id.action_profileFragment_to_auth_graph)
             return
+        }
+
+        // 상점에서 장착한 스킨/뱃지/테두리를 아바타에 실제로 반영한다.
+        profileViewModel.setCurrentUser(currentUserEmail)
+        profileViewModel.equippedLook.observe(viewLifecycleOwner) { look ->
+            binding.tvEmoji.text = look.skin?.emoji ?: "🐷"
+            binding.tvEmoji.setBackgroundResource(
+                if (look.frame != null) R.drawable.bg_circle_avatar_gold_frame else R.drawable.bg_circle_mint
+            )
+            if (look.badge != null) {
+                binding.tvBadge.text = look.badge.emoji
+                binding.tvBadge.visibility = View.VISIBLE
+            } else {
+                binding.tvBadge.visibility = View.GONE
+            }
         }
 
         // 2. "user_profiles"에서 현재 사용자의 실제 프로필 정보를 가져옵니다.

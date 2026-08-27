@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pigge_cream"
+    android:padding="24dp"
+    tools:context=".ui.menu.goal.GoalFragment">
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_card_white"
+        android:contentDescription="뒤로 가기"
+        android:padding="8dp"
+        android:src="@drawable/ic_chevron_left"
+        app:tint="@color/pigge_pink_dark"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="🎯 목표 통장"
+        android:textColor="@color/pigge_text"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnBack" />
+
+    <!-- 목표가 없을 때: 새 목표 만들기 -->
+    <LinearLayout
+        android:id="@+id/createGoalGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="아직 목표가 없어요. 새로운 저축 목표를 만들어보세요!"
+            android:textColor="@color/pigge_text_soft" />
+
+        <EditText
+            android:id="@+id/etGoalTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="목표 이름 (예: 새 노트북 사기)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etGoalTarget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="목표 금액"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnCreateGoal"
+            style="@style/Pigge.Button.Mint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="목표 만들기" />
+    </LinearLayout>
+
+    <!-- 목표가 있을 때: 진행 상황 -->
+    <LinearLayout
+        android:id="@+id/goalProgressGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_card_white"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tvGoalTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/pigge_text"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="새 노트북 사기" />
+
+        <ProgressBar
+            android:id="@+id/progressGoal"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:max="100"
+            android:progressTint="@color/pigge_mint"
+            tools:progress="30" />
+
+        <TextView
+            android:id="@+id/tvGoalProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/pigge_mint_dark"
+            android:textStyle="bold"
+            tools:text="30,000 / 100,000원 (30%)" />
+
+        <Button
+            android:id="@+id/btnAddSaving"
+            style="@style/Pigge.Button.Mint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="💰 저축 추가하기" />
+
+        <Button
+            android:id="@+id/btnDeleteGoal"
+            style="@style/Pigge.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="목표 삭제하고 새로 만들기" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

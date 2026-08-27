@@ -1,49 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/pigge_cream"
+    android:fillViewport="true">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="24dp"
     tools:context=".ui.menu.MenuFragment">
 
-    <!-- "뒤로가기"와 "프로필 이동" 버튼을 삭제했습니다. -->
-
-    <!-- 메뉴 제목 추가 (선택 사항) -->
+    <!-- 메뉴 제목 -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="전체 메뉴"
+        android:layout_marginBottom="20dp"
+        android:text="🐷 전체 메뉴"
+        android:textColor="@color/pigge_text"
         android:textSize="24sp"
         android:textStyle="bold" />
 
     <Button
         android:id="@+id/btnChallenge"
+        style="@style/Pigge.Button.Primary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="챌린지" />
+        android:layout_marginBottom="12dp"
+        android:text="🏆  챌린지" />
 
     <Button
         android:id="@+id/btnGoalAccount"
+        style="@style/Pigge.Button.Mint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="목표 통장" />
+        android:layout_marginBottom="12dp"
+        android:text="🎯  목표 통장" />
 
     <Button
         android:id="@+id/btnReport"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="소비 리포트" />
+        android:layout_marginBottom="12dp"
+        android:backgroundTint="@color/pigge_purple"
+        android:text="📊  소비 리포트" />
 
     <Button
         android:id="@+id/btnStore"
+        style="@style/Pigge.Button.Coral"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="상점" />
+        android:layout_marginBottom="12dp"
+        android:text="🛒  상점" />
 
+    <Button
+        android:id="@+id/btnReview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:backgroundTint="#FFB74D"
+        android:text="✍️  앱 후기" />
+
+    <Button
+        android:id="@+id/btnCommunity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/pigge_purple_dark"
+        android:text="💬  커뮤니티" />
 
 </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

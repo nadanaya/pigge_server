@@ -29,4 +29,8 @@ interface ChatMessageDao {
      */
     @Query("DELETE FROM chat_messages WHERE userEmail = :email")
     suspend fun deleteAllChatMessages(email: String)
+
+    /** 챌린지 완료 조건 확인용: 사용자가 직접 보낸(피기가 아닌) 메시지 개수. */
+    @Query("SELECT COUNT(*) FROM chat_messages WHERE userEmail = :email AND isUser = 1")
+    suspend fun countUserMessages(email: String): Int
 }

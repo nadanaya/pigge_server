@@ -3,25 +3,26 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/pigge_cream"
     android:orientation="vertical"
     android:padding="24dp"
     tools:context=".ui.home.EditMemoFragment">
 
-    <!-- 이 부분이 수정되었습니다! -->
     <TextView
         android:id="@+id/tv_title_edit_memo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:text="메모 수정"
+        android:text="📝 메모 수정"
+        android:textColor="@color/pigge_text"
         android:textSize="20sp"
         android:textStyle="bold" />
 
-    <!-- 이 부분이 수정되었습니다! -->
     <EditText
         android:id="@+id/etMemo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:hint="메모를 입력하세요"
         android:inputType="textMultiLine" />
 

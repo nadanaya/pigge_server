@@ -75,7 +75,7 @@ class AnalysisFragment : Fragment() {
             if (transactions.isNotEmpty()) {
                 // 'log'의 타입을 실제 데이터 모델인 Transaction으로 명시
                 val logsText = transactions.joinToString("\n") { transaction: Transaction ->
-                    "ID: ${transaction.id}, 내용: '${transaction.memo ?: transaction.category}'"
+                    "ID: ${transaction.id}, 내용: '${transaction.title}'"
                 }
                 binding.tvApiResponse.text = "서버 기록:\n$logsText"
             }

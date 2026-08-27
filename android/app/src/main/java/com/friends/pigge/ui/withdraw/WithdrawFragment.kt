@@ -31,7 +31,12 @@ class WithdrawFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+
         binding.btnConfirm.setOnClickListener {
+            // 버튼을 빠르게 두 번 누르면 저장 요청이 중복으로 나가는 것을 막는다.
+            binding.btnConfirm.isEnabled = false
+
             val amountString = binding.editAmount.text.toString()
             // 카테고리/메모 입력창의 ID를 실제 XML 파일에 맞게 수정해야 합니다.
             val categoryString = binding.etCategory.text.toString().ifBlank { "출금" }
@@ -39,12 +44,14 @@ class WithdrawFragment : Fragment() {
 
             if (amountString.isBlank()) {
                 Toast.makeText(requireContext(), "금액을 입력하세요", Toast.LENGTH_SHORT).show()
+                binding.btnConfirm.isEnabled = true
                 return@setOnClickListener
             }
 
             val amount = amountString.toIntOrNull() // 서버 DTO의 amount가 Int이므로 toIntOrNull 사용
             if (amount == null || amount <= 0) {
                 Toast.makeText(requireContext(), "0보다 큰 금액을 올바르게 입력하세요", Toast.LENGTH_SHORT).show()
+                binding.btnConfirm.isEnabled = true
                 return@setOnClickListener
             }
 
@@ -52,6 +59,7 @@ class WithdrawFragment : Fragment() {
             val currentBalance = homeViewModel.balance.value ?: 0L
             if (currentBalance < amount) {
                 Toast.makeText(requireContext(), "잔액이 부족합니다! (현재 잔액: ${currentBalance}원)", Toast.LENGTH_SHORT).show()
+                binding.btnConfirm.isEnabled = true
             } else {
                 // 핵심: 'insert' 대신 'saveTransactionToServer' 함수를 호출합니다.
 // WithdrawFragment.kt 의 onViewCreated 내부 val title = binding.etCategory.text.toString().ifBlank { "기타" }

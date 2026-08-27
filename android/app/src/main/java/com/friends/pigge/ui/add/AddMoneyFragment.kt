@@ -34,8 +34,13 @@ class AddMoneyFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+
         // "확인" 버튼 클릭 시 이벤트 처리
         binding.btnConfirm.setOnClickListener {
+            // 버튼을 빠르게 두 번 누르면 저장 요청이 중복으로 나가는 것을 막는다.
+            binding.btnConfirm.isEnabled = false
+
             val amountString = binding.editAmount.text.toString()
             // 카테고리 입력이 없으면 기본값으로 "입금" 사용
             val categoryString = binding.editCategory.text.toString().ifBlank { "입금" }
@@ -44,12 +49,14 @@ class AddMoneyFragment : Fragment() {
             // 1. 금액 유효성 검사
             if (amountString.isBlank()) {
                 Toast.makeText(requireContext(), "금액을 입력하세요.", Toast.LENGTH_SHORT).show()
+                binding.btnConfirm.isEnabled = true
                 return@setOnClickListener
             }
 
             val amount = amountString.toIntOrNull()
             if (amount == null || amount <= 0) {
                 Toast.makeText(requireContext(), "0보다 큰 금액을 올바르게 입력하세요.", Toast.LENGTH_SHORT).show()
+                binding.btnConfirm.isEnabled = true
                 return@setOnClickListener
             }
 

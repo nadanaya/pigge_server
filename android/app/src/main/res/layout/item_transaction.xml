@@ -4,23 +4,37 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_white"
+    android:foreground="?attr/selectableItemBackground"
     android:padding="16dp">
 
-    <!-- 1. ID를 'tvMemo'로 수정합니다. (tv_memo -> tvMemo) -->
+    <TextView
+        android:id="@+id/tvEmoji"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_circle_mint"
+        android:gravity="center"
+        android:text="🐖"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <TextView
         android:id="@+id/tvMemo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_marginEnd="8dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textColor="@android:color/black"
+        android:textColor="@color/pigge_text"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@+id/tvAmount"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvEmoji"
+        app:layout_constraintTop_toTopOf="@id/tvEmoji"
         tools:text="점심값" />
 
     <!-- 2. ID를 'tvAmount'로 수정합니다. (tv_amount -> tvAmount) -->
@@ -40,12 +54,12 @@
         android:id="@+id/tvTimestamp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_marginTop="4dp"
-        android:textColor="#555555"
+        android:textColor="@color/pigge_text_soft"
         android:textSize="12sp"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvEmoji"
         app:layout_constraintTop_toBottomOf="@id/tvMemo"
         tools:text="2024-05-20" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

@@ -7,6 +7,7 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query // Retrofit의 Query를 import 해야 합니다.
+import com.friends.pigge.network.MonthlySummaryResponse // import 추가
 
 data class BalanceResponse(
     val balance: Long
@@ -55,6 +56,34 @@ interface AppApi {
         @Query("year") year: Int,
         @Query("month") month: Int
     ): Call<MonthlySummaryResponse>
+
+    /**
+     * AI와 자유롭게 대화하는 채팅 API (Ollama 기반 실제 LLM 응답)
+     */
+    @POST("api/ai/chat")
+    fun chat(@Body body: ChatRequest): Call<ChatResponse>
+
+    // ===== 앱 후기 =====
+
+    @POST("api/reviews")
+    fun postReview(@Body body: ReviewRequest): Call<Review>
+
+    @GET("api/reviews")
+    fun getReviews(): Call<List<Review>>
+
+    // ===== 커뮤니티 =====
+
+    @POST("api/community/posts")
+    fun postCommunityPost(@Body body: CommunityPostRequest): Call<CommunityPost>
+
+    @GET("api/community/posts")
+    fun getCommunityPosts(): Call<List<CommunityPost>>
+
+    @POST("api/community/posts/{postId}/comments")
+    fun postComment(@Path("postId") postId: Int, @Body body: CommunityCommentRequest): Call<CommunityComment>
+
+    @GET("api/community/posts/{postId}/comments")
+    fun getComments(@Path("postId") postId: Int): Call<List<CommunityComment>>
 
 }
 
