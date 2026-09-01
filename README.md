@@ -1,5 +1,7 @@
 # Pigge Server
 
+[![Pigge Server CI](https://github.com/nadanaya/pigge_server/actions/workflows/ci.yml/badge.svg)](https://github.com/nadanaya/pigge_server/actions/workflows/ci.yml)
+
 Spring Boot backend for a personal finance app. It stores income and expense transactions, returns balance/history data, and includes AI summary/analysis endpoints.
 
 This repository also includes the native Android client under [`android/`](android/) — the
